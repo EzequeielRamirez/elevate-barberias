@@ -101,7 +101,7 @@ select{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--ln);bord
 .site .book{width:100%;margin-top:16px;min-height:52px;border:0;border-radius:14px;background:var(--ac);color:var(--ink);font-weight:800;cursor:pointer}.done{margin-top:8px;font-weight:700;font-size:.9rem}.fine{margin-top:10px;font-size:.76rem;color:var(--mu)}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.phone{transform:none}}
-</style>
+.nb .shot img{display:none}.nb .shot{background:linear-gradient(135deg,#1b1b1b,#2b3a12)}</style>
 </head>
 <body>
 <div id="test" hidden>Modo prueba: no se abre el pago.</div>
@@ -207,9 +207,25 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const url=new URLSearchParams(location.search),TEST=url.has("test");
 const clean=v=>String(v||"").replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim().slice(0,40).trim().replace(/(^| )(\p{L})/gu,(m,sp,c)=>sp+c.toLocaleUpperCase("es-UY"));
 let barber=clean((url.get("b")||"").replace(/[-_+]+/g," "));
+/* Rubro del negocio: ?n=peluqueria | estetica | negocio (por defecto barbería) */
+const NK=["peluqueria","estetica","negocio"].includes((url.get("n")||"").toLowerCase())?url.get("n").toLowerCase():"barberia";
+const NEG={peluqueria:"peluquería",estetica:"centro de estética",negocio:"negocio"}[NK]||"barbería";
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const NRULES=NK==="barberia"?[]:[
+ [/cortando/g,"atendiendo"],[/cortás/g,"atendés"],[/cortan\b/g,"atienden"],[/cortar\b/g,"atender"],
+ [/El corte sale \$(\d+), la barba \$\d+ y los dos juntos \$\d+\./g,"Los servicios arrancan desde $$$1."],
+ [/Un corte lleva unos 30 minutos; con barba, unos 45\./g,"Cada servicio lleva entre 30 y 45 minutos."],
+ [/no tenés que dejar la tijera para coordinar turnos/g,"no tenés que dejar de atender para coordinar turnos"],
+ [/quiénes cortan en/g,"quiénes atienden en"],
+ [/Corte y barba/g,"Servicio completo"],[/Corte \$500/g,"Servicio $500"],[/Fade \$600/g,"Servicio premium $600"],[/Barba \$400/g,"Servicio rápido $400"],
+ [/Barbería/g,cap(NEG)],[/barbería/g,NEG],[/Barberos/g,"Profesionales"],[/barberos/g,"profesionales"],[/Barbero/g,"Profesional"],[/barbero/g,"profesional"],
+ [/cortes/g,"servicios"],[/Cortes/g,"Servicios"],[/\bcorte\b/g,"servicio"],[/\bCorte\b/g,"Servicio"]
+];
+const tr=t=>{if(!NRULES.length||!t)return t;let o=t;for(const[r,v]of NRULES)o=o.replace(r,v);return o};
+
 $("#test").hidden=!TEST;
 /* El nombre siempre se escribe con textContent: nunca se interpreta como HTML */
-function paintName(){const n=barber||"tu barbería",N=barber||"Tu barbería";$$(".barber").forEach(e=>e.textContent=n);$("#signtx").textContent=N;$("#mirrortx").textContent=N;document.title=barber?barber+" | Elevate":"Tu barbería online | Elevate"}
+function paintName(){const n=barber||"tu barbería",N=barber||"Tu barbería";$$(".barber").forEach(e=>e.textContent=n);$("#signtx").textContent=N;$("#mirrortx").textContent=N;document.title=tr(barber?barber+" | Elevate":"Tu barbería online | Elevate")}
 /* Medición: solo se envía a terceros con consentimiento */
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let ok=store.get("consent")==="si";
@@ -221,6 +237,10 @@ function loadTags(){
 }
 if(ok)loadTags();else if((CONFIG.ga||CONFIG.metaPixel)&&!store.get("consent"))$("#consent").hidden=false;
 $$("#consent button").forEach(b=>b.onclick=()=>{store.set("consent",b.dataset.c);$("#consent").hidden=true;if(b.dataset.c==="si"){ok=true;loadTags();track("visita")}});
+if(NK!=="barberia"){document.body.classList.add("nb");
+  const walk=n=>{if(n.nodeType===3){const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}else if(n.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(n.tagName)){["placeholder","aria-label","alt","title"].forEach(a=>{if(n.hasAttribute&&n.hasAttribute(a)){const v=tr(n.getAttribute(a));if(v!==n.getAttribute(a))n.setAttribute(a,v)}});n.childNodes.forEach(walk)}};
+  walk(document.body);document.title=tr(document.title);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")walk(m.target);else if(m.type==="attributes")walk(m.target);else m.addedNodes.forEach(walk)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","alt","title"]})}
 track("visita");
 
 const IC={
@@ -395,7 +415,7 @@ function agent(el){
 /* reserva de muestra dentro de la página de ejemplo */
 function site(){
   const c=A.corte||500,pick={s:0,d:0,h:null};
-  const SV=[["Corte","30 min",c],["Barba","20 min",400],["Corte y barba","45 min",c+400]];
+  const SV=NK==="barberia"?[["Corte","30 min",c],["Barba","20 min",400],["Corte y barba","45 min",c+400]]:NK==="peluqueria"?[["Corte","40 min",c],["Peinado","30 min",c+200],["Color","90 min",c+700]]:NK==="estetica"?[["Limpieza facial","60 min",c+400],["Depilación","30 min",c],["Masaje","50 min",c+500]]:[["Servicio básico","30 min",c],["Servicio completo","45 min",c+400],["Servicio premium","60 min",c+800]];
   const DY=["Hoy","Mañana","Viernes","Sábado"],HR=["10:00","11:30","15:00","17:30"];
   const paint=(box,items,key,html)=>{$(box).replaceChildren(...items.map((it,i)=>{const b=document.createElement("button");b.type="button";html(b,it);b.setAttribute("aria-pressed",pick[key]===i);b.onclick=()=>{pick[key]=i;draw()};return b}))};
   const draw=()=>{
