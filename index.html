@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0b09">
+<title>Tu barbería online | Elevate</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: modern-minimal · theme: custom "neón lima" · mobile only · signature: the phone that builds the barber's site */
+:root{--bg:#0a0b0d;--ac:#c6f432;--ink:#0a0b0d;--tx:#f5f7f2;--mu:#9aa0a6;--s1:#ffffff0d;--s2:#ffffff12;--ln:#ffffff1f;--solid:#14161a;--err:#ff8d7a;--warn:#5c1d16;
+--glow:#c6f43240;--halo:radial-gradient(60% 38% at 80% 8%,#c6f43233,#c6f43200 70%),radial-gradient(70% 40% at 0% 70%,#c6f4321f,#c6f43200 70%);--veil:linear-gradient(180deg,#0a0b0de6,#0a0b0db3 40%,#0a0b0df5 75%);--shadow:#0009;--wash:#c6f43200;
+--fd:"Space Grotesk",system-ui,sans-serif;--fb:Inter,system-ui,-apple-system,sans-serif;--pad:22px}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip;background:var(--bg)}
+body{color:var(--tx);font:400 16px/1.55 var(--fb);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}ul{list-style:none}p+p{margin-top:10px}.mu{color:var(--mu);font-size:.86rem}
+h1,h2,h3,.fd{font-family:var(--fd);font-weight:700;line-height:1.04;letter-spacing:-.03em;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(2.6rem,13vw,3.5rem)}h2{font-size:1.85rem;margin-bottom:14px}h3{font-size:1.35rem}
+#funnel{position:fixed;inset:0;max-width:480px;margin:auto;overflow:hidden;isolation:isolate}
+#bg,#fx,.shade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{object-fit:cover;z-index:-3;opacity:.28;filter:grayscale(1) contrast(1.15);transition:opacity .4s}
+.shade{z-index:-2;background:var(--halo),var(--veil)}#fx{z-index:-1;opacity:.35}
+#hud{position:absolute;z-index:3;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.ico,.row2 button,.opt,.chip,.box,.plan,.btn.alt,.dial button,.counts div,#consent{background:var(--s1);border:1px solid var(--ln);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;cursor:pointer}.ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.ico[aria-pressed=false] .w{display:none}
+.meter{text-align:center;font-size:.78rem;color:var(--mu)}.meter .track{height:4px;margin-top:8px;border-radius:9px;background:var(--ln);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ac);transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.row2{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:calc(68px + env(safe-area-inset-top));display:flex;gap:8px}
+.row2 button{flex:1;min-height:40px;border-radius:12px;font-size:.78rem;font-weight:700;cursor:pointer}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:calc(122px + env(safe-area-inset-top)) var(--pad) calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.screen{-webkit-mask-image:linear-gradient(transparent calc(104px + env(safe-area-inset-top)),#000 calc(124px + env(safe-area-inset-top)));mask-image:linear-gradient(transparent calc(104px + env(safe-area-inset-top)),#000 calc(124px + env(safe-area-inset-top)))}
+.screen>:first-child{margin-top:auto}.screen>*{flex:none}
+.hasroom{padding-top:calc(122px + min(31vh,260px) + env(safe-area-inset-top))}
+.btn,.opt{width:100%;min-height:58px;margin-top:12px;border-radius:18px;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 18px;text-decoration:none;transition:transform .14s,background-color .18s,border-color .18s}
+.btn{border:1px solid var(--ac);background:var(--ac);color:var(--ink);box-shadow:0 10px 30px var(--glow);font-size:1.04rem}
+.btn.alt{background:var(--s1);border-color:var(--ln);color:var(--tx);box-shadow:none}
+@media(hover:hover){.btn:hover,.opt:hover,.chip:hover,.ico:hover{border-color:var(--ac)}}
+.btn:active,.opt:active,.chip:active,.ico:active,.row2 button:active{transform:scale(.96)}.btn:disabled{opacity:.4;box-shadow:none}
+.opt{justify-content:flex-start;gap:14px;text-align:left}
+#opts.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#opts.grid .opt{flex-direction:column;justify-content:center;text-align:center;min-height:108px;gap:8px;margin:0;padding:10px;font-size:.9rem;line-height:1.25}
+.opt svg{width:50px;height:42px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.opt.sel{background:var(--ac);border-color:var(--ac);color:var(--ink)}
+.link{display:block;margin:10px auto 0;min-height:44px;background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.cutval{font:700 3.8rem var(--fd);letter-spacing:-.04em;color:var(--ac);text-align:center;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:56px;appearance:none;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--ln)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:42px;height:42px;margin-top:-18px;border-radius:50%;background:var(--ac);border:8px solid var(--solid);box-shadow:0 0 0 2px var(--ac),0 0 24px var(--glow)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--ac);border:0}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.counts div{border-radius:14px;padding:10px 2px;font-size:.72rem;color:var(--mu)}.counts b{display:block;font:700 1.6rem var(--fd);color:var(--tx)}
+.box{border-radius:22px;padding:20px;margin-top:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px var(--pad) 8px;margin:0 calc(var(--pad)*-1);scrollbar-width:none}
+.chip{flex:none;min-width:72px;min-height:48px;padding:0 16px;border-radius:14px;cursor:pointer;transition:transform .14s}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--ink);font-weight:700}.lb{display:block;margin:14px 0 4px;font-weight:700;font-size:.86rem}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px calc(var(--pad)*-1) 0;padding:20px var(--pad) 12px;scrollbar-width:none}
+.plan{position:relative;flex:0 0 86%;scroll-snap-align:center;display:flex;flex-direction:column;border-radius:26px;padding:22px}
+.rail.has .plan:not(.reco){opacity:.6;transform:scale(.95)}.rail.has .plan.on:not(.reco){opacity:1}
+.plan.on{border-color:var(--ac)}.plan.reco{border:2px solid var(--ac);box-shadow:0 0 40px var(--glow)}
+.tag{position:absolute;top:-13px;left:50%;translate:-50% 0;white-space:nowrap;background:var(--ac);color:var(--ink);font-weight:800;font-size:.8rem;border-radius:99px;padding:4px 14px}
+.reason{margin:12px 0 0;padding:11px 12px;border-radius:14px;background:var(--s2);font-size:.86rem}
+.plan .price{font:700 3rem/1 var(--fd);letter-spacing:-.04em;margin:12px 0 4px;font-variant-numeric:tabular-nums}.plan.reco .price{color:var(--ac)}
+.plan ul{margin:12px 0;flex:1}.plan li{padding:8px 0;border-bottom:1px solid var(--ln);font-size:.87rem}.plan li.soon{color:var(--mu)}
+.terms li{padding:12px 0;border-top:1px solid var(--ln);font-size:.9rem}
+details{border-bottom:1px solid var(--ln)}summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer}details p{padding-bottom:14px;color:var(--mu)}
+input[type=text],input[type=tel],input[type=file],textarea{width:100%;min-height:52px;padding:14px;margin:6px 0 14px;border:1px solid var(--ln);border-radius:14px;background:var(--solid)}
+label.chk{display:flex;gap:12px;margin:14px 0;font-size:.9rem}label.chk input{width:26px;height:26px;flex:none;accent-color:var(--ac)}#err{color:var(--err)}
+#room{position:absolute;left:0;right:0;top:calc(118px + env(safe-area-inset-top));height:min(31vh,260px);pointer-events:none;display:flex;justify-content:center;perspective:900px;overflow:hidden;-webkit-mask:linear-gradient(var(--ink) 80%,var(--wash));mask:linear-gradient(var(--ink) 80%,var(--wash))}
+.lay{transition:translate .3s ease-out}
+.phone{width:212px;height:236px;margin-top:4px;border-radius:30px;background:var(--solid);border:5px solid var(--s2);box-shadow:0 30px 60px var(--shadow),0 0 60px var(--glow);transform:rotateY(-11deg) rotateX(5deg);padding:7px 11px;display:flex;flex-direction:column;gap:5px;font-size:.64rem;line-height:1.3}
+.phone:before{content:"";width:56px;height:5px;border-radius:9px;background:var(--ln);align-self:center}
+.up{opacity:.2;transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.2,1.4),background-color .3s;transform:scale(.94)}.up.on{opacity:1;transform:none}
+#sign{border-radius:12px;padding:5px;background:var(--s2);text-align:center}#sign.on{background:var(--ac);color:var(--ink)}#signtx{font:700 1rem/1.15 var(--fd);display:block}
+.team{display:flex;gap:6px;justify-content:center}.chair{width:22px;height:22px;border-radius:50%;background:var(--s2);border:2px solid var(--ln)}.chair.on{border-color:var(--ac);background:var(--glow)}
+#agenda,#mirror,#bell{border:1px solid var(--ln);border-radius:10px;padding:4px 8px;background:var(--s1)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:5px}.slots i{height:9px;border-radius:4px;background:var(--ln)}.on .slots i:nth-child(3n+2){background:var(--ac)}
+#badge{position:fixed;z-index:26;left:50%;top:calc(116px + env(safe-area-inset-top));translate:-50% 0;white-space:nowrap;background:var(--solid);border:1px solid var(--ac);font-weight:700;font-size:.82rem;border-radius:99px;padding:8px 16px;opacity:0;pointer-events:none}
+#wipe{position:fixed;z-index:20;inset:0;max-width:480px;margin:auto;pointer-events:none;overflow:hidden}
+#wipe i{position:absolute;left:0;width:100%;height:50.5%;background:var(--bg);border:0 solid var(--ac)}#wipe i:first-child{top:0;border-bottom-width:1px;transform:translateY(-105%)}#wipe i:nth-child(2){bottom:0;border-top-width:1px;transform:translateY(105%)}
+#wipe svg{position:absolute;top:50%;left:0;width:56px;height:56px;margin-top:-28px;color:var(--ac);opacity:0}
+.fxp{position:fixed;z-index:25;left:0;top:0;pointer-events:none;width:4px;height:4px;border-radius:1px;background:var(--ac)}
+#test{position:fixed;z-index:30;bottom:0;left:0;right:0;background:var(--warn);text-align:center;font-size:.7rem;pointer-events:none}
+#consent{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:14px 16px}
+#thanks{max-width:480px;margin:auto}#thanks section{padding:40px var(--pad)}
+select{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--ln);border-radius:14px;background:var(--solid);color:var(--tx);font:inherit}
+#name{width:100%;min-height:64px;font:700 1.15rem var(--fd);padding:0 16px;border:2px solid var(--ac);border-radius:18px;background:var(--solid)}
+#nerr{color:var(--err);font-size:.88rem;margin-top:8px}.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg .chip{min-width:0;padding:0;font-size:.84rem}
+.start #room{height:178px}.start .hasroom{padding-top:calc(300px + env(safe-area-inset-top))}
+#mission{align-self:flex-start;display:flex;gap:10px;align-items:center;font-size:.84rem;margin-bottom:10px}#mission button{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);cursor:pointer;font-weight:700}
+.site{border:1px solid var(--ln);border-radius:22px;overflow:hidden;margin-top:14px;background:var(--solid)}.site figcaption{padding:9px 14px;background:var(--ac);color:var(--ink);font-weight:800;font-size:.8rem}
+.extra{margin-top:12px}.extra h3{margin-bottom:6px}.extra .fake{margin:10px 0;text-align:center;border:1px solid var(--ac);border-radius:12px;padding:10px;font-weight:800}
+.chat .write{display:flex;gap:8px;margin-top:10px}.chat .write input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--ln);border-radius:14px;background:var(--solid);color:var(--tx);font:inherit}.chat .write button{min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--ac);color:var(--ink);font-weight:800;cursor:pointer}
+.chat .log{display:flex;flex-direction:column;gap:8px;margin:10px 0}.chat .msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.9rem}.chat .bot{align-self:flex-start;background:var(--s2)}.chat .me{align-self:flex-end;background:var(--ac);color:var(--ink);font-weight:700}
+.chat .asks{display:flex;flex-wrap:wrap;gap:6px}.chat .asks .chip{font-size:.82rem;min-height:40px;padding:0 12px}.chat .asks .chip:disabled{opacity:.45}
+.all ul{list-style:none;padding:0}.all li{padding:9px 0;border-bottom:1px solid var(--ln);font-size:.9rem}
+.site>div{padding:16px}.site .shot{position:relative;height:210px}.shot img{width:100%;height:100%;object-fit:cover;display:block}.shot div{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,var(--solid))}.shot h3{font-size:1.7rem}.shot p{font-size:.82rem;color:var(--tx)}
+.site h4{font-size:.95rem;margin:14px 0 8px}.site h4:first-child{margin-top:0}.serv{display:grid;gap:8px}.serv button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:11px 13px;border:1px solid var(--ln);border-radius:14px;background:var(--s1);cursor:pointer}.serv small{grid-row:2;color:var(--mu)}.serv span{grid-column:2;grid-row:1/3;align-self:center;font-weight:800}
+.slotsx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.slotsx button{min-height:44px;padding:0;border:1px solid var(--ln);border-radius:12px;background:var(--s1);font-size:.84rem;cursor:pointer}.site button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.slotsx button[aria-pressed=true]{background:var(--ac);color:var(--ink);font-weight:800}
+.site .book{width:100%;margin-top:16px;min-height:52px;border:0;border-radius:14px;background:var(--ac);color:var(--ink);font-weight:800;cursor:pointer}.done{margin-top:8px;font-weight:700;font-size:.9rem}.fine{margin-top:10px;font-size:.76rem;color:var(--mu)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.phone{transform:none}}
+</style>
+</head>
+<body>
+<div id="test" hidden>Modo prueba: no se abre el pago.</div>
+<noscript><p style="padding:24px">Para jugar necesitás activar JavaScript. Planes desde $2.500 por mes, mínimo 6 meses.</p></noscript>
+<main id="funnel">
+<img id="bg" src="img/hero.jpg" alt="" onerror="this.onerror=null;this.src='img/barba.jpg'"><div class="shade"></div><canvas id="fx"></canvas>
+<div id="room" aria-hidden="true"><div class="lay" data-d="12"><div class="phone">
+<div class="up" id="sign"><span id="signtx">Tu barbería</span></div>
+<div class="up" id="mirror"><b id="mirrortx">Tu barbería</b><br>Reseña: se pide a todos</div>
+<div class="team"><span class="up chair"></span><span class="up chair"></span><span class="up chair"></span><span class="up chair"></span></div>
+<div class="up" id="agenda">Agenda<div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="up" id="bell">Agente con IA: plan Pro</div></div></div></div>
+<div class="row2"><button type="button" class="wa" data-m="hola">Hablar con una persona</button></div><div id="badge" role="status"></div>
+<div id="hud">
+ <button class="ico" id="prev" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="meter"><span id="lvl">Inicio</span><div class="track"><i id="prog"></i></div></div>
+ <button class="ico" id="snd" aria-label="Sonido" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg></button>
+</div>
+
+<form class="screen" data-s="intro" id="startf" novalidate><h2>Armá el plan de tu barbería</h2>
+ <input id="name" type="text" maxlength="40" autocomplete="organization" enterkeyhint="go" placeholder="¿Cómo se llama tu barbería?" aria-label="¿Cómo se llama tu barbería?" aria-describedby="nerr">
+ <p id="nerr" role="alert"></p>
+ <label class="lb" for="city">Ciudad</label><select id="city"><option value="">Elegí un departamento</option><option>Artigas</option><option>Canelones</option><option>Cerro Largo</option><option>Colonia</option><option>Durazno</option><option>Flores</option><option>Florida</option><option>Lavalleja</option><option>Maldonado</option><option>Montevideo</option><option>Paysandú</option><option>Río Negro</option><option>Rivera</option><option>Rocha</option><option>Salto</option><option>San José</option><option>Soriano</option><option>Tacuarembó</option><option>Treinta y Tres</option></select>
+ <button class="btn" type="submit">Empezar</button>
+ <p class="mu" style="margin-top:12px">Desde $2.500 por mes, mínimo 6 meses. No guardamos estos datos si no terminás.</p></form>
+<section class="screen" data-s="q" hidden><p id="mission" hidden><span>Misión: <b class="barber">tu barbería</b></span><button type="button" id="fix">Corregir</button></p><h2 id="q" tabindex="-1"></h2><div id="opts"></div></section>
+
+<section class="screen" data-s="result" hidden><div><p class="mu">Misión cumplida. Plan desbloqueado:</p><h2 id="rname" tabindex="-1" style="color:var(--ac2);font-size:2.6rem"></h2></div>
+ <div class="box"><p id="why"></p><p class="fd" id="calc" style="font-size:1.5rem;margin:14px 0 6px"></p><p class="mu" id="calcnote"></p></div>
+ 
+ <button class="btn" data-go="book">Probar mi web</button></section>
+
+<section class="screen" data-s="book" hidden><div><h2>Ahora sos tu cliente</h2><p class="mu">Reservá un turno en <span class="barber">tu barbería</span>. Es una muestra.</p></div>
+ <span class="lb">Servicio</span><div class="chips" data-g="s"><button class="chip">Corte $500</button><button class="chip">Fade $600</button><button class="chip">Barba $400</button><button class="chip">Corte y barba $800</button></div>
+ <span class="lb">Día</span><div class="chips" data-g="d" id="days"></div>
+ <span class="lb">Hora</span><div class="chips" data-g="h"><button class="chip">10:00</button><button class="chip">11:30</button><button class="chip">15:00</button><button class="chip">17:30</button><button class="chip">19:00</button></div>
+ <button class="btn" id="bk" disabled>Reservar</button><p class="box" id="bk-ok" role="status" hidden></p>
+ <button class="btn alt" data-go="plans">Ver los planes</button></section>
+
+<section class="screen" data-s="plans" hidden><div><h2>Elegí tu equipo</h2><p class="mu">Deslizá para comparar. Mínimo 6 meses.</p></div>
+<div class="rail"><article class="plan" data-plan="esencial"><h3>Esencial</h3><p class="price">$2.500</p><p class="mu">por mes. Para 1 o 2 barberos.</p><ul><li>Web con precios, ubicación y galería</li><li>Agenda online</li><li>Botón a WhatsApp</li><li>Mantenimiento</li><li>1 cambio por mes</li></ul><button class="btn alt pick" data-p="esencial">Elegir Esencial</button></article><article class="plan" data-plan="crecimiento"><h3>Crecimiento</h3><p class="price">$4.200</p><p class="mu">por mes. Para equipos.</p><ul><li>Todo lo del Esencial</li><li>Agenda para todo el equipo</li><li>SEO local básico</li><li>Hasta 3 cambios por mes</li><li>Botón de reseñas de Google, para todos tus clientes por igual</li></ul><button class="btn alt pick" data-p="crecimiento">Elegir Crecimiento</button></article><article class="plan" data-plan="pro"><h3>Pro</h3><p class="price">$6.500</p><p class="mu">por mes. Con agente las 24 horas.</p><ul><li>Todo lo del Crecimiento</li><li>Agente con IA que responde 24 horas</li><li>Señas con Mercado Pago</li><li>Cambios con prioridad</li></ul><button class="btn alt pick" data-p="pro">Elegir Pro</button></article></div>
+</section>
+
+<section class="screen" data-s="rules" hidden><div><h2 id="whyt">Por qué te conviene</h2></div>
+<ul class="terms why" id="reasons"></ul>
+<figure class="site"><figcaption>Ejemplo de cómo se vería tu página</figcaption>
+ <header class="shot"><img src="img/barba.jpg" alt="Barbero perfilando una barba"><div><h3 class="barber">Tu barbería</h3><p id="where"></p><p>Lunes a sábado, de 10 a 19</p></div></header>
+ <div>
+  <h4>Elegí tu servicio</h4><div class="serv" id="ex-serv"></div>
+  <h4>Día</h4><div class="slotsx" id="ex-days"></div>
+  <h4>Horario</h4><div class="slotsx" id="ex-hours"></div>
+  <button type="button" class="book" id="bookx">Reservar turno</button>
+  <p class="done" id="bookmsg" role="status"></p>
+  <p class="fine">Foto, precios, duración y horarios de ejemplo. En tu página van los tuyos. No se agenda ningún turno real.</p>
+ </div></figure>
+<details><summary>Condiciones del servicio</summary><ul class="terms">
+  <li>$2.500, $4.200 o $6.500 por mes según el plan, con un mínimo de 6 meses pagos.</li>
+  <li>Después, cancelás avisando con 30 días.</li>
+  <li>Si cancelás, la web deja de estar activa. Te llevás tus fotos y textos.</li>
+  <li>Podés arrepentirte dentro de los 5 días hábiles de contratar.</li></ul></details><h3 style="margin:18px 0 4px">Preguntas</h3><details><summary>¿Cuánto me cuesta en la práctica?</summary><p><span id="faqprice">Unos pocos cortes por mes.</span> Tenés tu web, las reservas y el mantenimiento resueltos, sin costo de armado.</p></details><details><summary>Ya uso Instagram</summary><p>¡Mejor todavía! Instagram muestra tu trabajo y tu web es donde esas visitas reservan: precios, ubicación y turno en un solo link para tu bio.</p></details><details><summary>Ya tengo agenda</summary><p>Lo vemos juntos. Tu web puede enlazar la que ya usás, o pasás a la nuestra y te ayudamos con el cambio.</p></details><details><summary>¿Tengo que saber de tecnología?</summary><p>Para nada. Nosotros armamos todo y hacemos los cambios. Vos solo nos pasás fotos, horarios y precios.</p></details><details><summary>¿Y si necesito ayuda?</summary><p>Te responde una persona de nuestro equipo. No quedás solo con una herramienta.</p></details><details><summary>¿Cómo pago?</summary><p>Con una suscripción mensual por Mercado Pago, que ya conocés. Nosotros no vemos ni guardamos los datos de tu tarjeta.</p></details><details><summary>¿Mis datos están seguros?</summary><p>Sí. Los usamos solo para armar tu web y contactarte por este servicio, y podés pedir verlos, corregirlos o borrarlos (Ley 18.331).</p></details><button class="btn" data-go="final">Entendido</button></section>
+
+<section class="screen" data-s="final" hidden><h2>Último nivel</h2><p class="box" id="summary"></p>
+ <label class="chk"><input type="checkbox" id="terms"><span>Acepto las condiciones: mínimo de 6 meses pagos y la web activa solo mientras pago.</span></label>
+ <button class="btn" id="buy">Quiero el Plan Crecimiento</button><p id="err" role="alert"></p>
+ <button class="btn alt wa" data-m="plan">Hablarlo por WhatsApp</button>
+ <button class="link" id="later">Ahora no</button><p class="box" id="latermsg" hidden></p>
+ <button class="link wa" data-m="hola">Hablar con una persona</button>
+ <button class="link wa" data-m="no">No quiero que me escriban más</button></section>
+</main>
+<div id="wipe" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6"><path d="M96 34L40 55M96 66L40 45"/><circle cx="24" cy="34" r="14"/><circle cx="24" cy="66" r="14"/></svg></div>
+<main id="thanks" hidden>
+<section>
+  <h1>¡Gracias! Ya casi está</h1>
+  <p>Mandanos tus datos. Con tus fotos, horarios y precios dejamos tu web lista.</p>
+  <form id="form"><p class="mu">Aviso de privacidad: usamos estos datos solo para armar tu web y contactarte. Podés pedir verlos, corregirlos o borrarlos (Ley 18.331).</p>
+    <label>Barbería<input type="text" name="barberia" required></label>
+    <label>Tu nombre<input type="text" name="nombre" required></label>
+    <label>Celular<input type="tel" name="celular" required></label>
+    <label>Horarios<textarea name="horarios" required></textarea></label>
+    <label>Precios<textarea name="precios" required></textarea></label>
+    <label id="files">Fotos<input type="file" name="fotos" accept="image/*" multiple></label>
+    <label class="chk"><input type="checkbox" required><span>Autorizo a Elevate a usar estos datos y fotos para armar mi web y contactarme (Ley 18.331).</span></label>
+    <button class="btn">Enviar</button>
+    <p id="fmsg" role="status"></p>
+  </form>
+  <button class="btn alt wa" data-m="hola">Hablar con una persona</button>
+</section>
+</main>
+
+<div id="consent" hidden>¿Podemos medir las visitas para mejorar esta página?<button class="btn" data-c="si">Aceptar</button><button class="btn alt" data-c="no">No</button></div>
+<script>
+/* ====== CONFIGURACIÓN ====== */
+const CONFIG={
+  whatsapp:"59897931391",            // ej. "59899123456"
+  mp:{esencial:"https://mpago.la/2CsiySP",crecimiento:"https://mpago.la/1x3DF5p",pro:"https://mpago.la/2tEKd8o"},
+  formEndpoint:"",        // URL que reciba el formulario (Formspree o similar)
+  ga:"",                  // ID de Google Analytics, ej. "G-XXXX"
+  metaPixel:""            // ID de Meta Pixel
+};
+/* =========================== */
+const PLAN={esencial:{n:"Esencial",p:2500},crecimiento:{n:"Crecimiento",p:4200},pro:{n:"Pro",p:6500}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const url=new URLSearchParams(location.search),TEST=url.has("test");
+const clean=v=>String(v||"").replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim().slice(0,40).trim().replace(/(^| )(\p{L})/gu,(m,sp,c)=>sp+c.toLocaleUpperCase("es-UY"));
+let barber=clean((url.get("b")||"").replace(/[-_+]+/g," "));
+$("#test").hidden=!TEST;
+/* El nombre siempre se escribe con textContent: nunca se interpreta como HTML */
+function paintName(){const n=barber||"tu barbería",N=barber||"Tu barbería";$$(".barber").forEach(e=>e.textContent=n);$("#signtx").textContent=N;$("#mirrortx").textContent=N;document.title=barber?barber+" | Elevate":"Tu barbería online | Elevate"}
+/* Medición: solo se envía a terceros con consentimiento */
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let ok=store.get("consent")==="si";
+function track(e,d={}){if(TEST)console.log("evento",e,d);if(!ok)return;window.gtag&&gtag("event",e,d);window.fbq&&fbq("trackCustom",e,d)}
+function loadTags(){
+  if(url.has("b"))history.replaceState(null,"",location.pathname+(TEST?"?test=1":"")+location.hash); /* el nombre no viaja a la analítica */
+  if(CONFIG.ga){const s=document.createElement("script");s.src="https://www.googletagmanager.com/gtag/js?id="+CONFIG.ga;document.head.append(s);window.dataLayer=[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",CONFIG.ga)}
+  if(CONFIG.metaPixel){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",CONFIG.metaPixel);fbq("track","PageView")}
+}
+if(ok)loadTags();else if((CONFIG.ga||CONFIG.metaPixel)&&!store.get("consent"))$("#consent").hidden=false;
+$$("#consent button").forEach(b=>b.onclick=()=>{store.set("consent",b.dataset.c);$("#consent").hidden=true;if(b.dataset.c==="si"){ok=true;loadTags();track("visita")}});
+track("visita");
+
+const IC={
+ c1:'<path d="M20 8h14v18H20zM15 26h24v7H15zM27 33v8M19 42h16"/>',c2:'<path d="M8 10h12v16H8zM5 26h18v6H5zM14 32v9M34 10h12v16H34zM31 26h18v6H31zM40 32v9"/>',
+ c3:'<path d="M4 14h10v14H4zM22 8h10v14H22zM40 14h10v14H40zM3 32h14M20 26h14M38 32h14M10 32v9M27 26v9M45 32v9"/>',c4:'<path d="M3 8h9v12H3zM17 8h9v12h-9zM31 8h9v12h-9zM45 8h8v12h-8zM10 26h9v12h-9zM24 26h9v12h-9zM38 26h9v12h-9z"/>',
+ phone:'<path d="M16 3h18v40H16zM22 38h6"/><circle cx="38" cy="10" r="8"/><path d="M38 6v5M38 14v.5"/>',door:'<path d="M14 43V4h26v39M8 43h38M33 24v1M18 8v35"/>',
+ gaps:'<path d="M8 8h38v34H8zM8 17h38M16 4v8M38 4v8"/><path d="M13 23h8v6h-8zM33 31h8v6h-8z"/>',map:'<path d="M5 10l14-5 16 5 14-5v31l-14 5-16-5-14 5zM19 5v31M35 10v31M23 18l8 8M31 18l-8 8"/>',
+ chat:'<path d="M8 8h38v26H24L12 43V34H8zM17 18h20M17 25h13"/>',cam:'<path d="M10 6h34v34H10z"/><circle cx="27" cy="23" r="9"/><path d="M37 12v1"/>',book:'<path d="M12 5h30v37H12zM19 5v37M25 14h11M25 22h11"/>',app:'<path d="M9 5h15v15H9zM30 5h15v15H30zM9 26h15v15H9zM30 33h15M37 26v15"/>'};
+const Q=[
+ {k:"barberos",t:"Nivel 1: ¿quiénes cortan en {n}?",o:["1","2","3 a 5","Más de 5"],ic:["c1","c2","c3","c4"],label:["1 barbero","2 barberos","3 a 5","Más de 5"],badge:"Equipo listo"},
+ {k:"dolor",t:"Nivel 2: ¿qué le hace perder clientes a {n}?",o:["Turnos por WhatsApp","Pocos clientes nuevos","Reservan y no vienen","No aparezco en Google"],ic:["phone","door","gaps","map"],badge:"Problema detectado"},
+ {k:"hoy",t:"Nivel 3: ¿cómo reservan hoy en {n}?",o:["WhatsApp","Instagram","Agenda en papel","Otra app"],ic:["chat","cam","book","app"],badge:"Agenda en la pared"},
+ {k:"corte",t:"Nivel 4: ¿cuánto sale un corte en {n}?",num:true,badge:"Precio marcado"},
+ {k:"presu",offer:true,t:"Nivel 5: ¿cuánto podés destinar por mes para tener esto funcionando?",o:["Hasta $3.000","$3.000 a $6.000","Más de $6.000","Todavía no sé"],badge:"Misión cumplida"}];
+const ORDER=["intro","q0","q1","q2","q3","q4","plans","rules","final"];
+const A={};let cur="intro",plan="crecimiento",rec="crecimiento",busy=false;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let sound=false,ac;
+function noise(len,freq,vol,delay){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*len,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type="bandpass";f.frequency.value=freq;g.gain.value=vol;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+(delay||0))}catch{}}
+const snipSound=()=>{noise(.035,6000,.5);noise(.035,4200,.5,.08)};
+function buzz(){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.value=110;g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.4);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}
+$("#snd").onclick=()=>{sound=!sound;$("#snd").setAttribute("aria-pressed",sound)};
+function hair(x,y){if(calm)return;for(let i=0;i<16;i++){const h=document.createElement("i");h.className="fxp";document.body.append(h);const a=Math.random()*6.28,d=30+Math.random()*90;h.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d+130}px) rotate(${Math.random()*600}deg)`,opacity:0}],{duration:800,easing:"ease-out",fill:"forwards"});setTimeout(()=>h.remove(),850)}}
+document.addEventListener("pointerdown",e=>{const t=e.target.closest(".btn,.opt,.chip,.ico,summary,.dial button,.link");if(!t||t.disabled)return;snipSound();navigator.vibrate&&navigator.vibrate(15);hair(e.clientX,e.clientY)});
+function count(el){if(calm)return;const final=el.textContent,t0=performance.now();let done=false;const set=k=>el.textContent=final.replace(/\d[\d.]*/g,m=>Math.round(+m.replace(/\./g,"")*k).toLocaleString("es-UY"));
+  const step=t=>{if(done)return;const k=Math.min(1,(t-t0)/700);set(1-Math.pow(1-k,3));k<1?requestAnimationFrame(step):el.textContent=final};requestAnimationFrame(step);setTimeout(()=>{done=true;el.textContent=final},800)}
+function render(id){$("#room").style.opacity="";
+  cur=id;const isQ=/^q\d/.test(id),key=isQ?"q":id,n=ORDER.indexOf(id);
+  $$(".screen").forEach(s=>s.hidden=s.dataset.s!==key);
+  $("#prog").style.transform="scaleX("+n/(ORDER.length-1)+")";
+  $("#lvl").textContent=n?(isQ?"Nivel "+(+id[1]+1)+" de 5":{result:"Tu plan",book:"Tu web",plans:"Planes",rules:"Por qué elegirnos",final:"Último nivel"}[id]):"Inicio";$("#prev").style.visibility=n?"visible":"hidden";
+  const img={book:"local",plans:"local",intro:"hero",final:"hero"}[id]||"barba",bg=$("#bg");
+  bg.onerror=()=>{bg.onerror=null;bg.src="img/barba.jpg"};bg.src="img/"+img+".jpg";
+  bg.style.objectPosition=(20+(n*23)%65)+"% 50%";
+  if(isQ)ask(+id[1]);
+  const showRoom=isQ||id==="intro"||id==="result";$("#room").hidden=!showRoom;$$(".screen").forEach(x=>x.classList.toggle("hasroom",showRoom));room();
+  $("#funnel").classList.toggle("start",id==="intro");
+  if(id==="intro")$("#name").value=barber;
+  $("#mission").hidden=!(id==="q0"&&url.has("b"));
+  if(id==="rules")site();
+  if(id==="rules")reasons();
+  if(id==="rules")$("#where").textContent=$("#city").value?$("#city").value+", Uruguay":"";
+  if(id==="final")$("#summary").textContent=[barber,$("#city").value,A.barberos&&A.barberos+(A.barberos==="1"?" barbero":" barberos"),"Plan "+PLAN[plan].n].filter(Boolean).join(", ");
+  if(id==="result")$$(".chair,.up").forEach(x=>x.classList.add("on"));
+  const sc=$('.screen[data-s="'+key+'"]');sc.scrollTop=0;
+  if(!calm)[...sc.querySelectorAll(":scope>*,#opts>*")].forEach((el,i)=>el.animate([{opacity:0,transform:"translateY(28px) scale(.96)"},{opacity:1,transform:"none"}],{duration:420,delay:i*60,easing:"cubic-bezier(.2,.9,.2,1.2)",fill:"backwards"}));
+  if(id==="plans"){mark();select(done?rec:plan);if(done&&!calm){const c=$(".plan.reco");c.animate([{clipPath:"inset(0 50% 0 50%)"},{clipPath:"inset(-20px -20px -20px -20px)"}],{duration:650,delay:250,fill:"backwards"});setTimeout(()=>{const r=c.getBoundingClientRect();snipSound();hair(r.left+r.width/2,r.top+20)},300)}}
+  if(id==="result")count($("#calc"));if(id==="plans")setTimeout(()=>$$(".plan .price").forEach(count),0);
+  if(id==="result"&&!A.barberos)$("#rname").textContent=PLAN[rec].n;
+}
+function go(id){
+  if(busy)return;if(calm){render(id);return}
+  busy=true;const [t,b,s]=$("#wipe").children,o={duration:300,easing:"cubic-bezier(.7,0,.3,1)",fill:"forwards"};
+  t.animate([{transform:"translateY(0)"}],o);b.animate([{transform:"translateY(0)"}],o);buzz();
+  s.animate([{transform:"translateX(-100px)",opacity:1},{transform:"translateX("+innerWidth+"px)",opacity:1}],{duration:520});
+  setTimeout(()=>{render(id);t.animate([{transform:"translateY(-105%)"}],o);b.animate([{transform:"translateY(105%)"}],o);busy=false},340);
+}
+const SEATS={"1":1,"2":2,"3 a 5":3,"Más de 5":4};
+function room(){
+  const lit=SEATS[A.barberos]||0;$$(".chair").forEach((c,i)=>{c.style.transitionDelay=i*.18+"s";c.classList.toggle("on",i<lit)});
+  $("#sign").classList.toggle("on",!!barber);$("#agenda").classList.toggle("on",!!A.hoy);$("#mirror").classList.toggle("on",!!barber);$("#bell").classList.toggle("on",A.presu!==undefined);
+  paintName();
+}
+function badge(t){const b=$("#badge");b.textContent="Insignia: "+t;b.animate([{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"scale(1.1)",offset:.2},{opacity:1,transform:"none",offset:.85},{opacity:0}],{duration:1800})}
+function ask(i){
+  const q=Q[i],box=$("#opts");box.replaceChildren();box.className=q.ic?"grid":"";$("#q").textContent=q.t.replace("{n}",()=>barber||"tu barbería");let locked=false;
+  const answer=v=>{if(busy||locked)return;locked=true;A[q.k]=v;room();badge(q.badge);track("nivel_completado",{nivel:i+1,valor:v});
+    setTimeout(()=>{locked=false;if(i<Q.length-1)go("q"+(i+1));else{result();go("plans")}},calm?0:700)};
+  const mk=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||"";if(text)e.textContent=text;if(tag==="button")e.type="button";box.append(e);return e};
+  if(q.num){const val=mk("p","cutval"),r=mk("input"),c=mk("div","counts");r.type="range";r.min=200;r.max=1500;r.step=50;r.value=A.corte||500;r.setAttribute("aria-label","Precio de tu corte en pesos");
+    const paint=()=>{val.textContent="$"+r.value;c.innerHTML=Object.values(PLAN).map(p=>"<div>"+p.n+"<b>"+Math.ceil(p.p/r.value)+"</b>cortes al mes</div>").join("")};
+    r.oninput=()=>{paint();noise(.02,5000,.3)};paint();mk("button","btn","Este es mi precio").onclick=()=>answer(+r.value);return}
+  if(q.offer){
+    const SOLVE={"Turnos por WhatsApp":"Tus clientes eligen día y hora solos. Vos seguís cortando.","Pocos clientes nuevos":"Quien te busca ve tus precios, fotos y ubicación, y reserva ahí.","No aparezco en Google":"Tenés tu propia web para que te encuentren. Trabajamos el SEO local, sin prometer posiciones.","Reservan y no vienen":"Pedís una seña con Mercado Pago al reservar, para que cueste más faltar."};
+    const cuts=p=>Math.ceil(p/(A.corte||500));
+    q.label=["$2.500: unos "+cuts(2500)+" cortes por mes","$4.200: unos "+cuts(4200)+" cortes por mes, para equipos","$6.500: unos "+cuts(6500)+" cortes por mes, con agente 24 horas","Primero quiero comparar"];
+    const title=$("#q").textContent;$("#q").textContent="Esto es lo que resolvemos en "+(barber||"tu barbería");
+    const card=mk("div","box");const p1=document.createElement("p");p1.textContent=SOLVE[A.dolor]||"Tus clientes ven tus precios y reservan solos.";card.append(p1);
+    const all=mk("div","box extra all");all.innerHTML='<h3>Todo lo que podés tener</h3><ul><li><b>Tu página web</b>: con tus precios, ubicación y fotos</li><li><b>Reservas online</b>: tus clientes eligen día y hora solos</li><li><b>Agenda para todo el equipo</b>: cada barbero con sus turnos</li><li><b>Botón de WhatsApp</b>: te escriben con un toque</li><li><b>Agente con IA</b>: responde a tus clientes las 24 horas</li><li><b>Señas con Mercado Pago</b>: para que cueste más faltar</li><li><b>Reseñas en Google</b>: un botón para que todos opinen</li><li><b>SEO local</b>: para que te encuentren en tu zona</li><li><b>Cambios y mantenimiento</b>: nos ocupamos nosotros, con opción de prioridad</li><li><b>Sin costo de armado</b></li></ul><p class="mu">Qué incluye cada opción lo ves al final.</p>';
+    const rev=mk("div","box extra");rev.innerHTML='<h3>Tus reseñas en Google</h3><p>Para posicionarte y atraer clientes desde Google: más reseñas pueden ayudar a que te encuentren y te elijan.</p><p class="fake" aria-hidden="true">★ Dejar reseña en Google</p>';
+    agent(mk("div","box extra chat"));
+    const next=mk("button","btn","Seguir");
+    next.onclick=()=>{box.replaceChildren();$("#q").textContent=title;options();mk("p","mu","Mínimo 6 meses.")};
+    return}
+  options();
+  function options(){q.o.forEach((o,j)=>{const b=mk("button","opt");if(q.ic)b.innerHTML='<svg viewBox="0 0 54 46" aria-hidden="true">'+IC[q.ic[j]]+"</svg>";b.append((q.label||q.o)[j]);if(A[q.k]===o)b.classList.add("sel");b.onclick=()=>{b.classList.add("sel");answer(o)}})}
+  
+}
+let done=false,reason="";
+function recommend(){
+  const team=A.barberos==="3 a 5"||A.barberos==="Más de 5",growth=A.dolor==="Pocos clientes nuevos"||A.dolor==="No aparezco en Google",money=A.presu==="$3.000 a $6.000"||A.presu==="Más de $6.000";
+  const full=A.barberos==="Más de 5"||A.dolor==="Reservan y no vienen";
+  rec=full?"pro":team||(growth&&money)?"crecimiento":"esencial";
+  reason=full?(A.barberos==="Más de 5"?"Porque son más de 5 barberos y el agente responde a tus clientes las 24 horas.":"Porque te reservan y no vienen, y este plan pide seña al reservar."):team?"Porque son "+(A.barberos==="3 a 5"?"3 a 5":"más de 5")+" barberos y necesitás agenda para todo el equipo.":rec==="crecimiento"?"Porque elegiste \""+A.dolor.toLowerCase().replace("google","Google")+"\", este plan suma SEO local básico y tu presupuesto lo permite. No garantiza resultados.":"Porque con "+A.barberos+(A.barberos==="1"?" barbero":" barberos")+" cubre la web y la agenda sin pagar de más.";
+}
+/* Agente de ejemplo: entiende frases y recuerda la conversación. Corre en el navegador, no es una IA conectada, y lo escrito no se guarda ni se envía */
+function brain(c,place){
+  const DAYS=["lunes","martes","miercoles","jueves","viernes","sabado"],SHOW={miercoles:"miércoles",sabado:"sábado",manana:"mañana"};
+  const taken=[],st={day:"hoy",time:null,service:"corte",want:null,booked:null};
+  const price=s=>s==="barba"?400:s==="corte y barba"?c+400:c;
+  const when=d=>d==="hoy"||d==="manana"?(SHOW[d]||d):"el "+(SHOW[d]||d);
+  const slots=d=>(d==="hoy"?["15:00","17:30"]:["10:00","11:30","15:00","16:00","17:30"]).filter(h=>!taken.includes(d+h));
+  const list=a=>a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a[0];
+  const offer=d=>{st.want="time";const a=slots(d);return a.length?"Para "+when(d)+" tengo "+list(a)+". ¿Cuál te sirve?":"Para "+when(d)+" no me queda lugar. ¿Probamos otro día?"};
+  const cap=s=>s.replace(/(^| )(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+  const confirm=()=>{st.booked={day:st.day,time:st.time,name:st.name,service:st.service};taken.push(st.day+st.time);st.want=null;
+    return "¡Listo, "+st.name+"! Te agendé "+st.service+" "+when(st.day)+" a las "+st.time+". Son $"+price(st.service)+". Si no podés venir, avisame por acá."};
+  const pick=(h,sorry)=>{if(!slots(st.day).includes(h)){st.want="time";const a=slots(st.day);return "A las "+h+" no tengo lugar "+when(st.day)+". "+(a.length?"Te puedo ofrecer "+list(a)+".":"¿Probamos otro día?")}
+    st.time=h;if(st.name)return confirm();st.want="name";return (sorry?"Tenés razón, perdoná. ":"Dale. ")+when(st.day).replace(/^./,x=>x.toUpperCase())+" a las "+h+" está libre. ¿A nombre de quién lo agendo?"};
+  /* mensajes fuera de tema: respuesta seria y de vuelta al turno, sin repetirse */
+  let turn=0;
+  const pickOne=a=>a[turn++%a.length];
+  const CHAT=[
+    [/\b(faso|porro|fumar|pucho|cigarro|merca|falopa)\b/,["Eso no lo ofrecemos. Puedo ayudarte con turnos, precios y horarios de la barbería."]],
+    [/\b(gil|boludo|boluda|pelotudo|idiota|tarado|estupido|inutil|gato|salame|nabo|forro|puto|mierda|concha|bobo)\b/,["Lamento si no te entendí bien. Contame qué necesitás y lo resolvemos.","Entiendo la molestia. Si preferís, le aviso a una persona del equipo para que te escriba."]],
+    [/(que andas|que onda|como va|todo piola|todo bien|que haces|que contas|\bmano\b|\bbo\b|\bamigo\b|\bwacho\b|\bcrack\b)/,["Hola, todo bien, gracias. ¿Querés reservar un turno?"]],
+    [/\b(ja(ja)+|jeje|xd|lol)\b/,["Cuando quieras, te ayudo a reservar un turno o te paso los precios."]],
+    [/\b(feo|pelado|calvo|despeinado|mechas)\b/,["En la barbería lo vemos y te asesoran con el corte que mejor te quede. ¿Te busco un horario?"]],
+    [/\b(futbol|penarol|nacional|partido|asado|mate|clima|calor|frio|llueve|novia|novio|salimos)\b|te quiero/,["Solo puedo ayudarte con la barbería: turnos, precios, horarios y ubicación."]],
+    [/\b(chau|adios|nos vemos|hasta luego)\b/,["Hasta luego. Cuando quieras reservar, escribime."]]];
+  return function(raw){
+    const x=raw.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[¿?¡!.,]+(?=\s|$)|[¿¡]/g," ").replace(/\s+/g," ").trim();
+    const has=r=>r.test(x);
+    if(has(/\bbarba\b/))st.service=has(/corte|pelo/)?"corte y barba":"barba";else if(has(/\bcorte|pelo\b/))st.service="corte";
+    let day=null;
+    if(has(/\bhoy\b/))day="hoy";else if(has(/\bmanana\b/)&&!has(/(de|por) la manana/))day="manana";else day=DAYS.find(d=>x.includes(d))||null;
+    if(has(/pasado manana/))day=null;
+    let h=null;
+    const m=x.match(/(a las |las |tipo )?\b(\d{1,2})(?:[:.h](\d{2}))?( y media)?\s*(de la tarde|de la manana|de la noche|pm|am|hs|h)?\b/);
+    if(m&&!has(/son las|\bam\b/)&&(m[1]||m[3]||m[4]||m[5]||st.want==="time"||/^\d{1,2}$/.test(x))){
+      let n=+m[2];if(n<12&&(/tarde|noche|pm/.test(m[5]||"")||(!/manana/.test(m[5]||"")&&n<9)))n+=12;
+      if(n<24)h=n+":"+(m[3]||(m[4]?"30":"00"))}
+    if(has(/cancel|no (voy|puedo ir|llego|voy a poder)|anul/)){if(!st.booked)return "Sin problema. Todavía no tenés ningún turno agendado conmigo. ¿Querés reservar uno?";const b=st.booked;taken.splice(taken.indexOf(b.day+b.time),1);st.booked=st.time=null;st.want="time";return "Listo, cancelé el turno de "+when(b.day)+" a las "+b.time+". ¿Querés pasarlo a otro horario?"}
+    if(has(/cambiar|reprogram|mover|otro horario|mas tarde|mas temprano|otro dia/)){if(st.booked){taken.splice(taken.indexOf(st.booked.day+st.booked.time),1);st.booked=null}if(day)st.day=day;return h?pick(h):"Claro. "+offer(st.day)}
+    if(has(/cuanto (demora|dura|tarda)|tarda mucho/))return "Un corte lleva unos 30 minutos; con barba, unos 45. ¿Qué día te queda mejor?";
+    if(has(/precio|cuanto|cuesta|\bsale\b|vale|cobr/))return "El corte sale $"+c+", la barba $400 y los dos juntos $"+(c+400)+". ¿Te reservo?";
+    if(has(/donde|direccion|ubica|como llego|queda(n)? (ustedes|el local)|^donde queda/))return "Estamos en "+place+". Te mando el mapa con la dirección cuando confirmes el turno.";
+    if(has(/horario|abren|abierto|cierran|hasta que hora|que dias/))return "Abrimos de lunes a sábado, de 10 a 19. Por acá reservás a cualquier hora.";
+    if(has(/pago|pagar|tarjeta|efectivo|transferencia|mercado ?pago|sena\b/))return "Podés pagar en efectivo, tarjeta o Mercado Pago. Para asegurar el turno se puede dejar una seña.";
+    if(has(/persona|humano|dueno|encargado|hablar con/))return "Claro, le aviso a alguien del equipo para que te escriba.";
+    if(!has(/turno|reserv|agend|precio|cuanto|horario|donde|cancel|cambiar/)&&!h&&!day){const c2=CHAT.find(k=>k[0].test(x));if(c2)return pickOne(c2[1])}
+    if(has(/robot|bot\b|sos (una persona|real|humano)|quien sos|con quien hablo/))return "Soy el asistente automático de la barbería. Te agendo turnos y te contesto dudas; si preferís una persona, le aviso al equipo.";
+    if(has(/como (estas|andas|va)|todo bien/))return "Muy bien, gracias. ¿En qué puedo ayudarte?";
+    if(has(/degrade|fade|rapado|tijera|diseno|color|tintura|ninos|nene/))return "Sí, lo vemos sin problema. Contale al barbero cómo lo querés cuando llegues. ¿Te busco un horario?";
+    if(has(/urgente|ya mismo|ahora/)&&!h)return "Vamos a resolverlo. "+offer("hoy");
+    if(has(/domingo|pasado manana/))return has(/domingo/)?"Los domingos no abrimos. ¿Te sirve el lunes o el sábado?":"Para ese día decime cuál es (por ejemplo, viernes) y te paso horarios.";
+    if(day)st.day=day;
+    if(h)return pick(h,has(/dijiste|dijo|\bpero\b/));
+    if(st.want==="name"){const n=x.replace(/^(si |dale |ok )?(a nombre de |me llamo |soy |mi nombre es |para )?/,"");
+      if(/^\p{L}{2,}( \p{L}+){0,2}$/u.test(n)&&!/^(si|no|dale|ok|hola|gracias|bueno|perfecto|nada|que)$/.test(n)&&n.split(" ").every(w=>/[aeiouy]/.test(w)&&!/[^aeiouy]{4}/.test(w))){st.name=cap(raw.trim().replace(/^(si |dale |ok )?(a nombre de |me llamo |soy |mi nombre es |para )?/i,"").replace(/[.!,]+$/,"").toLowerCase());return confirm()}}
+    if(day||has(/turno|reserv|agend|hora libre|lugar|disponib|me corto|quiero (ir|un)|puedo ir/))return (has(/son las|\bam\b/)?"Claro, tomo reservas a cualquier hora. ":"")+offer(st.day);
+    if(has(/gracias|genial|barbaro|joya/))return "De nada. Cualquier consulta, escribime.";
+    if(has(/^(no|nop|mejor no|nada mas|no gracias)\b/)){st.want=null;return "Perfecto. Si más adelante querés un turno, escribime."}
+    if(has(/^(si|dale|ok|okey|bueno|de una|perfecto|confirmo|va)\b/))return st.want==="name"?"¿Me decís tu nombre para agendarlo?":st.want==="time"?offer(st.day):st.booked?"Quedó confirmado. ¡Te esperamos!":offer(st.day);
+    if(has(/^(hola|buenas|buen dia|buenos dias|que tal)/))return "¡Hola! ¿Querés reservar un turno o saber un precio?";
+    if(st.want==="name")return "Para dejarlo agendado decime tu nombre.";
+    if(st.want==="time")return "Perdoná, no te entendí. "+offer(st.day);
+    return pickOne(["Esa no la tengo clara. ¿Querés turno, precios o saber dónde estamos?","Con eso no puedo ayudarte. Sí puedo reservarte un turno.","Perdoná, no te entendí. Decime día y hora para agendarte, o preguntame por precios."]);
+  };
+}
+function agent(el){
+  const n=barber||"tu barbería";
+  const reply=brain(A.corte||500,$("#city").value||"tu ciudad");
+  el.innerHTML='<h3>Tu agente con IA, las 24 horas</h3><p class="mu">Ejemplo con horarios y precios inventados. Escribile como un cliente.</p><div class="log" aria-live="polite"></div><div class="asks"></div><form class="write" novalidate><input type="text" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Escribí tu mensaje" aria-label="Escribí tu mensaje al agente"><button type="submit">Enviar</button></form>';
+  const log=el.querySelector(".log"),form=el.querySelector(".write"),inp=form.querySelector("input");
+  const say=(t,who)=>{const p=document.createElement("p");p.className="msg "+who;p.textContent=t;log.append(p);if(log.children.length>2)form.scrollIntoView({block:"nearest"});return p};
+  const send=t=>{say(t,"me");const r=reply(t);const dots=say("Escribiendo…","bot");setTimeout(()=>{dots.textContent=r;form.scrollIntoView({block:"nearest"})},calm?0:Math.min(1800,500+r.length*12));track("prueba_agente")};
+  say("Hola, soy el asistente de "+n+". ¿En qué te ayudo?","bot");
+  ["¿Tenés turno hoy?","¿Cuánto sale?","Son las 3 am, ¿puedo reservar?"].forEach(q=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=q;b.onclick=()=>{b.remove();send(q)};el.querySelector(".asks").append(b)});
+  form.onsubmit=e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value="";send(t)};
+}
+/* reserva de muestra dentro de la página de ejemplo */
+function site(){
+  const c=A.corte||500,pick={s:0,d:0,h:null};
+  const SV=[["Corte","30 min",c],["Barba","20 min",400],["Corte y barba","45 min",c+400]];
+  const DY=["Hoy","Mañana","Viernes","Sábado"],HR=["10:00","11:30","15:00","17:30"];
+  const paint=(box,items,key,html)=>{$(box).replaceChildren(...items.map((it,i)=>{const b=document.createElement("button");b.type="button";html(b,it);b.setAttribute("aria-pressed",pick[key]===i);b.onclick=()=>{pick[key]=i;draw()};return b}))};
+  const draw=()=>{
+    paint("#ex-serv",SV,"s",(b,v)=>{[["b",v[0]],["small",v[1]],["span","$"+v[2]]].forEach(([t,x])=>{const e=document.createElement(t);e.textContent=x;b.append(e)})});
+    paint("#ex-days",DY,"d",(b,v)=>b.textContent=v);paint("#ex-hours",HR,"h",(b,v)=>b.textContent=v);
+    $("#bookmsg").textContent=""};
+  $("#bookx").onclick=()=>{$("#bookmsg").textContent=pick.h===null?"Elegí un horario para reservar.":"Turno de ejemplo listo: "+SV[pick.s][0].toLowerCase()+", "+DY[pick.d].toLowerCase()+" a las "+HR[pick.h]+", $"+SV[pick.s][2]+".";track("prueba_reserva")};
+  draw();
+}
+/* razones para contratar, según lo que respondió y el plan elegido */
+function reasons(){
+  const full=plan==="pro",team=plan!=="esencial",c=A.corte||500,out=[];
+  const D={"Turnos por WhatsApp":["Dejás de contestar mientras cortás","Tus clientes eligen día y hora solos"+(full?", y el agente responde las 24 horas.":".")],
+    "Pocos clientes nuevos":["Que te elijan al buscar","Ven tus precios, fotos y ubicación, y reservan en ese momento."],
+    "No aparezco en Google":["Un lugar propio en internet","Tenés tu página con tu nombre"+(team?" y trabajamos el SEO local.":".")],
+    "Reservan y no vienen":full?["Menos sillas vacías","Pedís seña al reservar: faltar le cuesta al cliente."]:["Sabés quién viene","La agenda queda ordenada, sin turnos anotados en cualquier lado."]};
+  const H={"WhatsApp":"Hoy reservan por WhatsApp. Con tu página reservan sin esperar respuesta.","Instagram":"Seguís en Instagram: el link de tu bio lleva directo a reservar.","Agenda en papel":"Tu agenda pasa del papel al celular y no se pierde.","Otra app":"Web y reservas juntas, con el nombre de tu barbería."};
+  if(D[A.dolor])out.push(D[A.dolor]);
+  if(H[A.hoy])out.push(["Mejor que hoy",H[A.hoy]]);
+  if(A.barberos)out.push(A.barberos==="1"||A.barberos==="2"?["Hecho para vos","Con "+A.barberos+(A.barberos==="1"?" barbero":" barberos")+", no tenés que dejar la tijera para coordinar turnos."]:["Para todo tu equipo",team?"Cada barbero con su agenda, sin turnos pisados.":"Un solo lugar para que reserven en tu barbería."]);
+  out.push(["Equivale a "+Math.ceil(PLAN[plan].p/c)+" cortes al mes","$"+PLAN[plan].p.toLocaleString("es-UY")+" por mes, con tu corte a $"+c+"."]);
+  out.push(["Vos no armás nada","La página la preparamos nosotros y la mantenemos. Sin costo de armado."]);
+  $("#faqprice").textContent="Con tu corte a $"+c+", el Plan "+PLAN[plan].n+" equivale a unos "+Math.ceil(PLAN[plan].p/c)+" cortes por mes.";
+  $("#whyt").textContent="Por qué el Plan "+PLAN[plan].n+" es para "+(barber||"tu barbería");
+  $("#reasons").replaceChildren(...out.map(([t,d])=>{const li=document.createElement("li"),b=document.createElement("b");b.textContent=t+". ";li.append(b,d);return li}));
+}
+function result(){
+  recommend();done=true;let why=reason;
+  if(rec==="pro"&&(A.presu==="Hasta $3.000"||A.presu==="$3.000 a $6.000"))why+=" Cuesta $6.500, más que lo que marcaste: podés elegir otro.";
+  if(rec==="crecimiento"&&A.presu==="Hasta $3.000")why+="";
+  $("#why").textContent=why;mark();$("#rname").textContent=PLAN[rec].n+(barber?" para "+barber:"");select(rec);
+  track("fin_cuestionario",{...A});track("plan_recomendado",{plan:rec});
+}
+function mark(){
+  $(".rail").classList.toggle("has",done);
+  $$(".plan").forEach(x=>{x.querySelectorAll(".tag,.reason").forEach(e=>e.remove());const is=done&&x.dataset.plan===rec;x.classList.toggle("reco",is);if(!is)return;
+    const t=document.createElement("span");t.className="tag";t.textContent="El más adaptado para vos";const p=document.createElement("p");p.className="reason";p.textContent=$("#why").textContent||reason;x.prepend(t);x.querySelector("ul").before(p)});
+}
+function select(p){
+  plan=p;const c=A.corte||500;
+  $("#calc").textContent="$"+PLAN[p].p.toLocaleString("es-UY")+" por mes = "+Math.ceil(PLAN[p].p/c)+" cortes";
+  $("#calcnote").textContent="Cuota dividida por $"+c+" por corte. Es una referencia de costo, no una promesa de resultados.";
+  
+  $$(".plan").forEach(x=>x.classList.toggle("on",x.dataset.plan===p));
+  const el=$('.plan[data-plan="'+p+'"]'),r=el.parentElement;r.scrollTo({left:el.offsetLeft-r.offsetLeft-(r.clientWidth-el.clientWidth)/2});
+  $("#buy").textContent=p==="pro"?"Quiero el Plan Pro":"Quiero el Plan "+PLAN[p].n;$("#err").textContent="";
+}
+$$("[data-go]").forEach(b=>b.onclick=()=>{if(b.dataset.go==="q0")track("inicio_cuestionario");go(b.dataset.go)});
+$("#prev").onclick=()=>{const n=ORDER.indexOf(cur);if(n>0)go(ORDER[n-1])};
+$$(".pick").forEach(b=>b.onclick=()=>{select(b.dataset.p);track("clic_plan",{plan:b.dataset.p});go("rules")});
+function wa(m){
+  if(!CONFIG.whatsapp){alert("Falta configurar el número de WhatsApp.");return}
+  const yo=barber?"Hola, soy el dueño de "+barber+" y":"Hola,";
+  const t={hola:yo+" quiero hablar con una persona sobre la web.",plan:yo+" quiero el Plan "+PLAN[plan].n+".",no:yo+(barber?" prefiero":" prefiero")+" que no me escriban más."}[m];
+  track("clic_whatsapp",{motivo:m});window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t),"_blank","noopener");
+}
+$$(".wa").forEach(b=>b.onclick=()=>wa(b.dataset.m));
+$("#buy").onclick=()=>{
+  track("clic_contratar",{plan});
+    if(!$("#terms").checked){$("#err").textContent="Para seguir, marcá la casilla de condiciones.";$("#terms").focus();return}
+  store.set("plan",plan);
+  if(TEST){location.hash="gracias";return}
+  if(!CONFIG.mp[plan])return wa("plan");
+  location.href=CONFIG.mp[plan];
+};
+$("#later").onclick=()=>{
+  const h=url.get("hasta"),d=h&&/^\d{4}-\d{2}-\d{2}$/.test(h)?new Date(h+"T12:00:00").toLocaleDateString("es-UY",{day:"numeric",month:"long"}):"";
+  const m=$("#latermsg");m.hidden=false;m.textContent="Sin problema. "+(d?"Tu demo queda disponible hasta el "+d+".":"Cuando quieras retomarlo, escribinos.");track("ahora_no");
+};
+/* Página de gracias: abrir con #gracias */
+function route(){const g=location.hash==="#gracias";$("#thanks").hidden=!g;$("#funnel").hidden=g;
+  if(g){scrollTo(0,0);if(barber)$("#form").barberia.value=barber;$("#files").hidden=!CONFIG.formEndpoint;track("llego_a_gracias",{plan:store.get("plan")})}}
+addEventListener("hashchange",route);route();
+$("#form").onsubmit=async e=>{
+  e.preventDefault();const f=e.target,d=new FormData(f),m=$("#fmsg");d.append("plan",store.get("plan")||"");d.append("ciudad",$("#city").value);d.append("barberos",A.barberos||"");
+  if(CONFIG.formEndpoint){m.textContent="Enviando…";try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",body:d,headers:{Accept:"application/json"}});if(!r.ok)throw 0;m.textContent="¡Recibido! Bienvenido. Te escribimos para confirmar los datos.";f.reset()}catch{m.textContent="No se pudo enviar. Mandanos los datos por WhatsApp."}return}
+  if(!CONFIG.whatsapp){m.textContent="Falta configurar el envío del formulario.";return}
+  window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(["Datos para mi web",...["barberia","nombre","celular","horarios","precios","plan","ciudad","barberos"].map(k=>k+": "+d.get(k))].join("\n")),"_blank","noopener");
+  m.textContent="Se abrió WhatsApp. Envianos el mensaje y después las fotos por ahí.";
+};
+/* Reserva de muestra: no envía nada */
+const days=$("#days"),fmt=new Intl.DateTimeFormat("es-UY",{weekday:"short",day:"numeric"});
+for(let k=1;k<=7;k++){if(new Date(Date.now()+k*864e5).getDay()===0)continue;/* domingo cerrado */const b=document.createElement("button");b.className="chip";b.textContent=fmt.format(new Date(Date.now()+k*864e5));days.append(b)}
+const pick={};
+$$(".chips").forEach(g=>{[...g.children].forEach(b=>{b.type="button";b.setAttribute("aria-pressed","false")});g.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;[...g.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick[g.dataset.g]=b.textContent;$("#bk").disabled=!(pick.s&&pick.d&&pick.h);$("#bk-ok").hidden=true}});
+$("#bk").onclick=()=>{const m=$("#bk-ok");m.hidden=false;m.textContent="Turno de muestra: "+pick.s+", "+pick.d+" a las "+pick.h+". Así reserva tu cliente. No se envió nada.";track("reserva_demo");m.scrollIntoView({block:"nearest"})};
+addEventListener("pointermove",e=>{if(calm)return;const x=e.clientX/innerWidth-.5;$$(".lay").forEach(l=>l.style.translate=(-x*l.dataset.d)+"px 0")},{passive:true});
+addEventListener("deviceorientation",e=>{if(calm||e.gamma==null)return;const x=Math.max(-30,Math.min(30,e.gamma))/60;$$(".lay").forEach(l=>l.style.translate=(-x*l.dataset.d)+"px 0")});
+addEventListener("pagehide",()=>{if(cur!=="final")track("abandono",{pantalla:cur})});
+/* Polvo en la luz */
+const cv=$("#fx"),cx=cv.getContext("2d");let dots=[];
+function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;dots=Array.from({length:45},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,a:Math.random()*.5+.15}))}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--ac2");for(const d of dots){d.y-=d.v;d.x+=Math.sin(d.y/40)*.2;if(d.y<0)d.y=cv.height;cx.globalAlpha=d.a;cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.28);cx.fill()}requestAnimationFrame(draw)}
+if(!calm){size();addEventListener("resize",size);draw()}
+const lit=el=>{if(!calm)el.animate([{filter:"brightness(2.4) drop-shadow(0 0 18px var(--ac))",transform:"scale(1.08)"},{filter:"none",transform:"none"}],{duration:420})};
+$("#name").oninput=e=>{const had=barber;barber=clean(e.target.value);$("#nerr").textContent="";paintName();$("#sign").classList.toggle("on",!!barber);$("#mirror").classList.toggle("on",!!barber);if(barber){lit($("#sign"));if(!had)lit($("#mirror"))}};
+$("#city").onchange=()=>$("#nerr").textContent="";
+$("#startf").onsubmit=e=>{e.preventDefault();barber=clean($("#name").value);paintName();
+  const falta=!barber?["Contanos cómo se llama tu barbería para armarla con vos.",$("#name")]:!$("#city").value?["Elegí tu ciudad para seguir.",$("#city")]:null;
+  if(falta){$("#nerr").textContent=falta[0];falta[1].focus();$("#nerr").scrollIntoView({block:"center"});return}
+  document.activeElement.blur();track("inicio_cuestionario");go("q0")};
+$("#fix").onclick=()=>go("intro");
+$$(".screen").forEach(e=>e.addEventListener("scroll",()=>{$("#room").style.opacity=e.scrollTop>30?"0":""},{passive:true}));
+paintName();
+render("intro");
+</script>
+</body>
+</html>
