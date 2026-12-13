@@ -359,7 +359,7 @@ function brain(c,place){
     if(has(/precio|cuanto|cuesta|\bsale\b|vale|cobr/))return "El corte sale $"+c+", la barba $400 y los dos juntos $"+(c+400)+". ¿Te reservo?";
     if(has(/donde|direccion|ubica|como llego|queda(n)? (ustedes|el local)|^donde queda/))return "Estamos en "+place+". Te mando el mapa con la dirección cuando confirmes el turno.";
     if(has(/horario|abren|abierto|cierran|hasta que hora|que dias/))return "Abrimos de lunes a sábado, de 10 a 19. Por acá reservás a cualquier hora.";
-    if(has(/pago|pagar|tarjeta|efectivo|transferencia|mercado ?pago|sena\b/))return "Podés pagar en efectivo, tarjeta o Mercado Pago. Para asegurar el turno se puede dejar una seña.";
+    if(has(/pago|pagar|tarjeta|efectivo|transferencia|mercado ?pago|sena\b/))return "Podés pagar en efectivo, tarjeta o Mercado Pago, directo en la barbería.";
     if(has(/persona|humano|dueno|encargado|hablar con/))return "Claro, le aviso a alguien del equipo para que te escriba.";
     if(!has(/turno|reserv|agend|precio|cuanto|horario|donde|cancel|cambiar/)&&!h&&!day){const c2=CHAT.find(k=>k[0].test(x));if(c2)return pickOne(c2[1])}
     if(has(/robot|bot\b|sos (una persona|real|humano)|quien sos|con quien hablo/))return "Soy el asistente automático de la barbería. Te agendo turnos y te contesto dudas; si preferís una persona, le aviso al equipo.";
